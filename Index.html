@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Siddhi 🩷</title>
+  <style>
+    :root {
+      --bg-grey: #f1eff2;
+      --bg-pink: #fdebf3;
+      --card-white: #ffffff;
+      --soft-grey: #f5f3f7;
+      --border-grey: #e6dfe8;
+      --text-dark: #4a434e;
+      --text-muted: #8b8290;
+      --pink-main: #ff6b9d;
+      --pink-soft: #ff9ec2;
+      --pink-light: #fff0f6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Quicksand', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(155deg, var(--bg-grey) 0%, var(--bg-pink) 50%, #eae7ee 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 16px;
+      overflow-x: hidden;
+    }
+
+    /* FLOATING PASTEL BACKGROUND */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .float-item {
+      position: absolute;
+      bottom: -30px;
+      opacity: 0.45;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      15% { opacity: 0.5; }
+      100% { transform: translateY(-110vh) scale(1.25); opacity: 0; }
+    }
+
+    /* FINGERTIP TAP BURST HEARTS */
+    .tap-spark {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 18px;
+      animation: sparkPop 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes sparkPop {
+      0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25); opacity: 0; }
+    }
+
+    /* CONFETTI HEARTS FOR 100% */
+    .burst-heart {
+      position: fixed;
+      top: -20px;
+      pointer-events: none;
+      z-index: 90;
+      animation: fallDown linear forwards;
+    }
+
+    @keyframes fallDown {
+      0% { transform: translateY(0) rotate(0deg) scale(0.9); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(360deg) scale(1.2); opacity: 0; }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* SUPER CURVY WHITE CARD */
+    .screen {
+      background: var(--card-white);
+      border: 2px solid #f6dce8;
+      border-radius: 36px;
+      padding: 32px 24px;
+      box-shadow: 0 20px 50px rgba(175, 130, 155, 0.16), 0 4px 14px rgba(0, 0, 0, 0.04);
+      display: none;
+      animation: cardPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes cardPop {
+      from { opacity: 0; transform: translateY(20px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--pink-main);
+      background: var(--pink-light);
+      border: 1.5px solid #ffd4e5;
+      padding: 7px 16px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 1.58rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .subtitle {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+
+    /* PROGRESS BAR */
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--soft-grey);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+      border: 1px solid var(--border-grey);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--pink-soft), var(--pink-main));
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .q-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+
+    .q-hint {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    /* BLUSH REACTION BUBBLE ON EVERY CLICK */
+    .blush-bubble {
+      min-height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .blush-pill {
+      display: inline-block;
+      background: var(--pink-light);
+      color: #d9487d;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid #ffc9df;
+      opacity: 0;
+      transform: scale(0.85);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .blush-pill.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* CURVY PILL OPTIONS */
+    .options-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      background: var(--soft-grey);
+      border: 1.5px solid var(--border-grey);
+      color: var(--text-dark);
+      padding: 11px 17px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      user-select: none;
+    }
+
+    .chip:hover {
+      border-color: var(--pink-soft);
+      background: var(--pink-light);
+    }
+
+    .chip.selected {
+      background: linear-gradient(135deg, var(--pink-soft), var(--pink-main));
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(255, 107, 157, 0.32);
+      transform: scale(1.05);
+    }
+
+    .custom-input {
+      width: 100%;
+      background: var(--soft-grey);
+      border: 1.5px solid var(--border-grey);
+      border-radius: 20px;
+      padding: 14px 18px;
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 0.93rem;
+      outline: none;
+      margin-bottom: 20px;
+      transition: all 0.2s ease;
+    }
+
+    .custom-input:focus {
+      background: #ffffff;
+      border-color: var(--pink-main);
+      box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.14);
+    }
+
+    .custom-input::placeholder {
+      color: #a69eaa;
+    }
+
+    /* CURVY BUTTONS */
+    .btn-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      border: none;
+      border-radius: 999px;
+      padding: 15px 22px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink-soft), var(--pink-main));
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(255, 107, 157, 0.35);
+    }
+
+    .btn-secondary {
+      background: var(--soft-grey);
+      color: var(--text-muted);
+      border: 1.5px solid var(--border-grey);
+      flex: 0.42;
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      background: linear-gradient(135deg, #34d399, #10b981);
+      color: #fff;
+      margin-bottom: 10px;
+      box-shadow: 0 10px 22px rgba(16, 185, 129, 0.25);
+    }
+
+    /* CUTE BUNNY LOADING SCREEN */
+    #loading-screen {
+      text-align: center;
+      padding: 48px 24px;
+    }
+
+    .bunny-bounce {
+      display: inline-block;
+      animation: hop 0.6s infinite alternate cubic-bezier(0.3, 0.8, 0.4, 1);
+      margin-bottom: 14px;
+    }
+
+    @keyframes hop {
+      0% { transform: translateY(0) scaleY(0.95); }
+      100% { transform: translateY(-16px) scaleY(1.05); }
+    }
+
+    .loading-dots {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--pink-main);
+      margin-bottom: 6px;
+    }
+
+    .loading-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* CUTE BIG-EYED CAT SCREEN */
+    #cat-screen {
+      text-align: center;
+    }
+
+    .cat-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 2px 0 10px;
+    }
+
+    .cute-cat-svg {
+      animation: catFloat 2.4s infinite ease-in-out;
+    }
+
+    @keyframes catFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .cat-tease {
+      font-size: 0.88rem;
+      color: var(--pink-main);
+      min-height: 22px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .dodge-arena {
+      position: relative;
+      width: 100%;
+      height: 155px;
+      background: var(--soft-grey);
+      border: 2px dashed #e3d6e8;
+      border-radius: 26px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .runaway-btn {
+      position: absolute;
+      background: #ffffff;
+      border: 1.5px solid #dfd7e3;
+      color: var(--text-dark);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+      touch-action: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      transition: left 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.2s ease;
+    }
+
+    .steady-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--pink-soft), var(--pink-main));
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 16px 22px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(255, 107, 157, 0.38);
+      animation: softPulse 2s infinite ease-in-out;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    /* 100% FINALE: KISSING BUNNY + AZIM LOVES YOU */
+    #finale-screen {
+      text-align: center;
+    }
+
+    .kiss-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 165px;
+      margin: 4px 0 10px;
+    }
+
+    .kiss-bunny {
+      animation: kissLean 1.8s infinite ease-in-out;
+      transform-origin: bottom center;
+    }
+
+    @keyframes kissLean {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      45% { transform: rotate(6deg) scale(1.06) translateX(6px); }
+      65% { transform: rotate(4deg) scale(1.04) translateX(4px); }
+    }
+
+    .flying-kiss {
+      position: absolute;
+      right: 22%;
+      top: 30%;
+      font-size: 28px;
+      opacity: 0;
+      animation: blowKiss 1.8s infinite ease-out;
+    }
+
+    .flying-kiss-2 {
+      position: absolute;
+      right: 16%;
+      top: 46%;
+      font-size: 20px;
+      opacity: 0;
+      animation: blowKiss 1.8s infinite ease-out 0.35s;
+    }
+
+    @keyframes blowKiss {
+      0% { transform: translate(0, 0) scale(0.4); opacity: 0; }
+      35% { opacity: 1; }
+      100% { transform: translate(45px, -38px) scale(1.35); opacity: 0; }
+    }
+
+    .love-banner {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--pink-main);
+      margin-bottom: 6px;
+    }
+
+    .sent-status {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #6b6370;
+      background: var(--soft-grey);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .kiss-note {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    /* LOVE LETTER POPUP MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 67, 78, 0.55);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      z-index: 100;
+      animation: fadeIn 0.35s ease forwards;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .letter-popup {
+      width: 100%;
+      max-width: 430px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: #ffffff;
+      color: var(--text-dark);
+      border: 2px solid #ffd4e5;
+      border-radius: 34px;
+      padding: 28px 24px;
+      text-align: left;
+      box-shadow: 0 25px 60px rgba(255, 107, 157, 0.25);
+      animation: popSpring 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes popSpring {
+      from { opacity: 0; transform: scale(0.84) translateY(24px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .letter-top {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .letter-top h2 {
+      color: var(--pink-main);
+      font-size: 1.45rem;
+      margin-top: 6px;
+    }
+
+    .letter-popup p {
+      font-size: 0.94rem;
+      line-height: 1.7;
+      margin-bottom: 13px;
+      color: #574f5c;
+    }
+
+    .letter-sign {
+      margin-top: 16px;
+      font-weight: 800;
+      color: var(--pink-main);
+      font-size: 1rem;
+    }
+
+    .close-letter-btn {
+      width: 100%;
+      margin-top: 18px;
+      background: linear-gradient(135deg, var(--pink-soft), var(--pink-main));
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-layer" id="bg-layer"></div>
+
+  <div class="container">
+    <!-- INTRO SCREEN -->
+    <div id="intro-screen" class="screen active" style="text-align: center;">
+      <div class="badge">For Siddhi (Ivara) 🩷</div>
+      <div style="margin: 4px 0 12px;">
+        <!-- CUTE GREY-PINK-WHITE INTRO BUNNY -->
+        <svg width="100" height="100" viewBox="0 0 120 120" fill="none">
+          <ellipse cx="42" cy="30" rx="11" ry="26" transform="rotate(-12 42 30)" fill="#F5F3F7" stroke="#E0D8E4" stroke-width="3"/>
+          <ellipse cx="42" cy="32" rx="5.5" ry="17" transform="rotate(-12 42 32)" fill="#FFC4DC"/>
+          <ellipse cx="78" cy="30" rx="11" ry="26" transform="rotate(12 78 30)" fill="#F5F3F7" stroke="#E0D8E4" stroke-width="3"/>
+          <ellipse cx="78" cy="32" rx="5.5" ry="17" transform="rotate(12 78 32)" fill="#FFC4DC"/>
+          <circle cx="60" cy="72" r="34" fill="#FFFFFF" stroke="#E6DCE8" stroke-width="3"/>
+          <circle cx="47" cy="69" r="4.3" fill="#4A434E"/>
+          <circle cx="73" cy="69" r="4.3" fill="#4A434E"/>
+          <circle cx="48.5" cy="67.5" r="1.5" fill="#FFF"/>
+          <circle cx="74.5" cy="67.5" r="1.5" fill="#FFF"/>
+          <ellipse cx="38" cy="77" rx="6.5" ry="3.8" fill="#FF9EC2" opacity="0.8"/>
+          <ellipse cx="82" cy="77" rx="6.5" ry="3.8" fill="#FF9EC2" opacity="0.8"/>
+          <path d="M56 75 Q60 79 64 75" stroke="#4A434E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <circle cx="60" cy="73.5" r="2.3" fill="#FF6B9D"/>
+        </svg>
+      </div>
+      <h1>Okay, I messed up. Let me actually know you.</h1>
+      <p class="subtitle">
+        I guessed your favorite color wrong and I didn't know about your health condition either. Instead of guessing again, just tap your answers to these 10 tiny questions. Something super cute is waiting at 100%.
+      </p>
+      <button class="btn btn-primary" style="width: 100%;" onclick="startQuiz()">Start 10 Questions 💌</button>
+    </div>
+
+    <!-- QUIZ SCREEN -->
+    <div id="quiz-screen" class="screen">
+      <div class="progress-top">
+        <span id="q-counter">Question 1 of 10</span>
+        <span id="q-percent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="q-title" id="q-title"></div>
+      <div class="q-hint" id="q-hint"></div>
+
+      <div class="blush-bubble">
+        <span class="blush-pill" id="blush-pill"></span>
+      </div>
+
+      <div class="options-grid" id="options-grid"></div>
+
+      <input type="text" id="custom-input" class="custom-input" placeholder="Or type your own answer here..." />
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="prev-btn" onclick="prevQuestion()">Back</button>
+        <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()">Next ✨</button>
+      </div>
+    </div>
+
+    <!-- CUTE LOADING SCREEN BETWEEN QUESTIONS -->
+    <div id="loading-screen" class="screen">
+      <div class="bunny-bounce">
+        <svg width="96" height="96" viewBox="0 0 120 120" fill="none">
+          <ellipse cx="44" cy="28" rx="10" ry="25" transform="rotate(-14 44 28)" fill="#F5F3F7" stroke="#FF9EC2" stroke-width="3"/>
+          <ellipse cx="44" cy="30" rx="5" ry="16" transform="rotate(-14 44 30)" fill="#FFC4DC"/>
+          <ellipse cx="76" cy="28" rx="10" ry="25" transform="rotate(14 76 28)" fill="#F5F3F7" stroke="#FF9EC2" stroke-width="3"/>
+          <ellipse cx="76" cy="30" rx="5" ry="16" transform="rotate(14 76 30)" fill="#FFC4DC"/>
+          <circle cx="60" cy="72" r="33" fill="#FFFFFF" stroke="#FF9EC2" stroke-width="3"/>
+          <path d="M43 69 Q47 64 51 69" stroke="#4A434E" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+          <path d="M69 69 Q73 64 77 69" stroke="#4A434E" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+          <ellipse cx="38" cy="77" rx="6.8" ry="4" fill="#FF85B3" opacity="0.85"/>
+          <ellipse cx="82" cy="77" rx="6.8" ry="4" fill="#FF85B3" opacity="0.85"/>
+          <path d="M55 76 Q60 81 65 76" stroke="#4A434E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="loading-dots" id="loading-msg">Saving your answer...</div>
+      <div class="loading-sub" id="loading-percent">Progress: 10% 🩷</div>
+    </div>
+
+    <!-- CUTE BIG-EYED CAT SCREEN -->
+    <div id="cat-screen" class="screen">
+      <div class="badge">One Last Question 🐱</div>
+      <div class="cat-wrap">
+        <!-- CUTE GREY & WHITE CAT WITH HUGE GLOSSY EYES -->
+        <svg class="cute-cat-svg" width="142" height="132" viewBox="0 0 150 140" fill="none">
+          <path d="M35 55 L26 16 L62 38 Z" fill="#EFECEF" stroke="#D5CED8" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M36 48 L32 25 L54 40 Z" fill="#FFBBD4"/>
+          <path d="M115 55 L124 16 L88 38 Z" fill="#EFECEF" stroke="#D5CED8" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M114 48 L118 25 L96 40 Z" fill="#FFBBD4"/>
+          <ellipse cx="75" cy="78" rx="48" ry="42" fill="#FFFFFF" stroke="#DCD5E0" stroke-width="3"/>
+          <path d="M75 38 V49 M66 40 L68 48 M84 40 L82 48" stroke="#CFC7D4" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="54" cy="76" r="14.5" fill="#2E2633"/>
+          <circle cx="96" cy="76" r="14.5" fill="#2E2633"/>
+          <circle cx="49" cy="70" r="5" fill="#FFFFFF"/>
+          <circle cx="59" cy="82" r="2.4" fill="#FFFFFF" opacity="0.85"/>
+          <circle cx="55" cy="66" r="1.6" fill="#FFFFFF" opacity="0.9"/>
+          <circle cx="91" cy="70" r="5" fill="#FFFFFF"/>
+          <circle cx="101" cy="82" r="2.4" fill="#FFFFFF" opacity="0.85"/>
+          <circle cx="97" cy="66" r="1.6" fill="#FFFFFF" opacity="0.9"/>
+          <ellipse cx="36" cy="90" rx="8.5" ry="4.8" fill="#FF98BE" opacity="0.8"/>
+          <ellipse cx="114" cy="90" rx="8.5" ry="4.8" fill="#FF98BE" opacity="0.8"/>
+          <polygon points="71,86 79,86 75,90.5" fill="#FF6B9D"/>
+          <path d="M67 93 Q71 97 75 92 Q79 97 83 93" stroke="#4A434E" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          <path d="M16 78 L31 80 M15 86 L30 86 M134 78 L119 80 M135 86 L120 86" stroke="#C7BECD" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <h1>Are you really fine, Siddhi? 🥺</h1>
+      <div class="cat-tease" id="cat-tease">Look at those eyes and answer honestly...</div>
+
+      <div class="dodge-arena" id="dodge-arena">
+        <button type="button" class="runaway-btn" id="btn-yes-only">Yes, I'm</button>
+        <button type="button" class="runaway-btn" id="btn-no-only">No, I'm not</button>
+      </div>
+
+      <button type="button" class="steady-btn" onclick="pickFinalYes()">Yes, Azim, with you I'm 🩷</button>
+    </div>
+
+    <!-- 100% FINALE SCREEN -->
+    <div id="finale-screen" class="screen">
+      <div class="badge">100% Complete 💖</div>
+
+      <div class="kiss-stage">
+        <!-- CUTE KISSING BUNNY -->
+        <svg class="kiss-bunny" width="136" height="136" viewBox="0 0 140 140" fill="none">
+          <ellipse cx="48" cy="34" rx="12" ry="29" transform="rotate(-15 48 34)" fill="#F5F3F7" stroke="#FF85B3" stroke-width="3.2"/>
+          <ellipse cx="48" cy="36" rx="6" ry="19" transform="rotate(-15 48 36)" fill="#FFC4DC"/>
+          <ellipse cx="86" cy="34" rx="12" ry="29" transform="rotate(18 86 34)" fill="#F5F3F7" stroke="#FF85B3" stroke-width="3.2"/>
+          <ellipse cx="86" cy="36" rx="6" ry="19" transform="rotate(18 86 36)" fill="#FFC4DC"/>
+          <circle cx="68" cy="82" r="38" fill="#FFFFFF" stroke="#FF85B3" stroke-width="3.2"/>
+          <path d="M50 77 Q55 71 60 77" stroke="#4A434E" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M77 77 Q82 71 87 77" stroke="#4A434E" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <ellipse cx="45" cy="87" rx="8" ry="4.8" fill="#FF85B3" opacity="0.8"/>
+          <ellipse cx="91" cy="87" rx="8" ry="4.8" fill="#FF85B3" opacity="0.8"/>
+          <path d="M68 83 C72 83 72 87 68 87 C72 87 72 91 68 91" stroke="#FF5C93" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          <circle cx="98" cy="96" r="10" fill="#FFFFFF" stroke="#FF85B3" stroke-width="2.8"/>
+        </svg>
+        <div class="flying-kiss">💋</div>
+        <div class="flying-kiss-2">🩷</div>
+      </div>
+
+      <div class="love-banner">Azim loves you, Siddhi 🩷</div>
+      <div class="sent-status" id="sent-status">Sending your answers straight to Azim... 💌</div>
+      <p class="kiss-note">A big bunny kiss for you! Tap below anytime to re-read your love letter.</p>
+
+      <button class="btn btn-primary" style="width: 100%; margin-bottom: 10px;" onclick="openLetterPopup()">Open Cute Love Letter 💌</button>
+      <button class="btn btn-whatsapp" onclick="sendWhatsApp()">Also Send on WhatsApp 💬</button>
+    </div>
+  </div>
+
+  <!-- CUTE LOVE LETTER POP-UP MODAL -->
+  <div class="modal-backdrop" id="letter-modal">
+    <div class="letter-popup">
+      <div class="letter-top">
+        <div style="font-size: 32px;">🐰💋💌</div>
+        <h2>Dear Siddhi,</h2>
+      </div>
+
+      <p>First of all, thank you for actually taking the time to answer these. I know you were mad at me, and honestly, you had every right to be.</p>
+
+      <p>I am genuinely sorry for guessing your favorite color wrong and for not knowing about your health condition. I never want you to feel like I don't pay attention to you or don't care about the little things that matter to you. You really do matter to me, Siddhi.</p>
+
+      <p>Thank you for being in my life, for putting up with my mistakes, and for giving me a chance to actually know the real you properly. I promise I am going to remember every single thing you just clicked and told me.</p>
+
+      <p>Please don't stay mad at me for too long. Sending you the biggest bunny kiss right now.</p>
+
+      <p class="letter-sign">Azim loves you so much 🩷<br>Always yours, Azim</p>
+
+      <button class="close-letter-btn" onclick="closeLetterPopup()">Aww, Close Letter 🩷</button>
+    </div>
+  </div>
+
+  <script>
+    // =======================================================
+    // PUT YOUR GMAIL ADDRESS HERE TO GET HER ANSWERS DIRECTLY
+    // =======================================================
+    const AZIM_EMAIL = "caazimquazi@gmail.com";
+
+    // Floating background items
+    const bg = document.getElementById("bg-layer");
+    const icons = ["🩷", "🤍", "✨", "🌸", "🐰"];
+    for (let i = 0; i < 16; i++) {
+      const el = document.createElement("div");
+      el.className = "float-item";
+      el.textContent = icons[i % icons.length];
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.fontSize = (14 + Math.random() * 10) + "px";
+      el.style.animationDuration = (9 + Math.random() * 7) + "s";
+      el.style.animationDelay = (Math.random() * 6) + "s";
+      bg.appendChild(el);
+    }
+
+    // Cute heart/sparkle burst on every tap
+    function burstAt(x, y) {
+      const sparks = ["🩷", "✨", "🤍", "🌸"];
+      for (let i = 0; i < 5; i++) {
+        const s = document.createElement("div");
+        s.className = "tap-spark";
+        s.textContent = sparks[i % sparks.length];
+        s.style.left = x + "px";
+        s.style.top = y + "px";
+        const angle = (Math.PI * 2 * i) / 5 + (Math.random() * 0.5);
+        const dist = 32 + Math.random() * 28;
+        s.style.setProperty("--tx", Math.cos(angle) * dist + "px");
+        s.style.setProperty("--ty", Math.sin(angle) * dist - 18 + "px");
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 900);
+      }
+    }
+
+    const blushLines = [
+      "Okay wait, why are you so cute? 🤭",
+      "Noted in Azim's heart forever 🩷",
+      "Stop, you're making me blush already 🥺",
+      "I swear I won't forget this one ✨",
+      "You're literally adorable, Siddhi 🌸",
+      "Azim is definitely smiling at his screen right now 🤍",
+      "Best answer ever, no debate 🩷",
+      "Good choice, pretty girl 🤭"
+    ];
+    let blushIdx = 0;
+
+    function triggerBlushNote() {
+      const pill = document.getElementById("blush-pill");
+      pill.classList.remove("show");
+      setTimeout(() => {
+        pill.textContent = blushLines[blushIdx % blushLines.length];
+        blushIdx++;
+        pill.classList.add("show");
+      }, 60);
+    }
+
+    const questions = [
+      {
+        title: "1. What is your actual favorite color?",
+        hint: "Tap one (or more) since I clearly messed up with black and grey.",
+        options: ["Pink 🩷", "Lavender 💜", "Blue 💙", "Red ❤️", "White 🤍", "Sage Green 💚", "Yellow 💛", "Black 🖤"]
+      },
+      {
+        title: "2. What is your favorite novel or book vibe?",
+        hint: "Tap your favorite genre or type the exact book name below.",
+        options: ["Dark Romance", "Rom-Com", "Fantasy", "Thriller", "Poetry", "Classics"]
+      },
+      {
+        title: "3. About the health condition you mentioned...",
+        hint: "Only share what you're comfortable with. Type it below or tap an option.",
+        options: ["I'll tell you in chat", "I'll tell you on call", "It's manageable", "Just be gentle with me 🩷"]
+      },
+      {
+        title: "4. One thing you actually like about me?",
+        hint: "Be honest, even if you're still a tiny bit mad.",
+        options: ["How you care", "Your vibe", "Our late talks", "Your humor", "Your looks", "Everything (don't tell)"]
+      },
+      {
+        title: "5. One thing you hate or find annoying about me?",
+        hint: "Don't hold back, I deserve it.",
+        options: ["Forgetting things", "Being stubborn", "Teasing too much", "Bad replies", "Overthinking", "Nothing really"]
+      },
+      {
+        title: "6. What is your go-to comfort food?",
+        hint: "So I know what to bribe you with next time.",
+        options: ["Momos 🥟", "Pizza 🍕", "Chocolate / Ice Cream 🍦", "Biryani 🍛", "Maggi 🍜", "Coffee / Boba 🧋"]
+      },
+      {
+        title: "7. What instantly fixes your mood when you're mad?",
+        hint: "Taking notes right now.",
+        options: ["Sincere apology", "Cute surprises", "Food & treats", "Listening to me", "A little space first", "Talking it out"]
+      },
+      {
+        title: "8. What music or song vibe do you love most?",
+        hint: "Tap a vibe or drop your favorite song name below.",
+        options: ["Bollywood Romantic", "Lo-fi / Chill", "English Pop", "Punjabi / Indie", "Sad / Deep", "Dark Aesthetic"]
+      },
+      {
+        title: "9. What is your biggest pet peeve?",
+        hint: "Tell me so I never do it.",
+        options: ["Not paying attention", "Dry texting", "Being ignored", "Fake promises", "Interrupting me", "Lying"]
+      },
+      {
+        title: "10. Are you still mad at Azim?",
+        hint: "Choose wisely, a cute kitty wants to ask you one last thing next.",
+        options: ["A tiny bit 😤", "Forgiving you slowly", "Not anymore 🩷", "Buy me food first", "Maybe..."]
+      }
+    ];
+
+    const loadingMessages = [
+      "Saving this in Azim's brain...",
+      "Noting that down carefully...",
+      "Promise I won't forget this one...",
+      "Locking this in forever...",
+      "Bunny is delivering your answer...",
+      "Getting closer to your surprise...",
+      "Almost there, Siddhi...",
+      "Just a couple more...",
+      "One last question left...",
+      "Almost 100%! A cute kitty has one last question..."
+    ];
+
+    const teaseLines = [
+      "Nope, try again 🐱",
+      "Too slow! That button is shy 😼",
+      "Nice try, Siddhi 🤭",
+      "You know which button is the right one 🩷",
+      "Can't catch me! Tap the pink one below 🐾"
+    ];
+
+    let currentIndex = 0;
+    let teaseCount = 0;
+    const answers = questions.map(() => ({ selected: [], custom: "" }));
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    function startQuiz() {
+      showScreen("quiz-screen");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = questions[currentIndex];
+      const saved = answers[currentIndex];
+      const pct = Math.round((currentIndex / questions.length) * 100);
+
+      document.getElementById("q-counter").textContent = `Question ${currentIndex + 1} of ${questions.length}`;
+      document.getElementById("q-percent").textContent = `${pct}%`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+
+      document.getElementById("q-title").textContent = q.title;
+      document.getElementById("q-hint").textContent = q.hint;
+      document.getElementById("blush-pill").classList.remove("show");
+
+      const grid = document.getElementById("options-grid");
+      grid.innerHTML = "";
+      q.options.forEach(opt => {
+        const chip = document.createElement("div");
+        chip.className = "chip" + (saved.selected.includes(opt) ? " selected" : "");
+        chip.textContent = opt;
+        chip.onclick = (e) => {
+          burstAt(e.clientX, e.clientY);
+          if (saved.selected.includes(opt)) {
+            saved.selected = saved.selected.filter(x => x !== opt);
+            chip.classList.remove("selected");
+          } else {
+            saved.selected.push(opt);
+            chip.classList.add("selected");
+            triggerBlushNote();
+          }
+        };
+        grid.appendChild(chip);
+      });
+
+      const input = document.getElementById("custom-input");
+      input.value = saved.custom;
+
+      document.getElementById("prev-btn").style.display = currentIndex === 0 ? "none" : "block";
+      document.getElementById("next-btn").textContent = currentIndex === questions.length - 1 ? "Next 🐱" : "Next ✨";
+    }
+
+    function saveCustom() {
+      answers[currentIndex].custom = document.getElementById("custom-input").value.trim();
+    }
+
+    function prevQuestion() {
+      saveCustom();
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      saveCustom();
+      const nextPct = Math.round(((currentIndex + 1) / questions.length) * 100);
+
+      document.getElementById("loading-msg").textContent = loadingMessages[currentIndex] || "Saving...";
+      document.getElementById("loading-percent").textContent = `Progress: ${nextPct}% 🩷`;
+      showScreen("loading-screen");
+
+      setTimeout(() => {
+        if (currentIndex < questions.length - 1) {
+          currentIndex++;
+          showScreen("quiz-screen");
+          renderQuestion();
+        } else {
+          openCatScreen();
+        }
+      }, 900);
+    }
+
+    function openCatScreen() {
+      showScreen("cat-screen");
+      placeInitialRunaways();
+    }
+
+    function placeInitialRunaways() {
+      const arena = document.getElementById("dodge-arena");
+      const b1 = document.getElementById("btn-yes-only");
+      const b2 = document.getElementById("btn-no-only");
+
+      const w = arena.clientWidth;
+      const h = arena.clientHeight;
+
+      b1.style.left = Math.max(12, Math.floor(w * 0.14)) + "px";
+      b1.style.top = Math.floor((h - b1.offsetHeight) / 2) + "px";
+
+      b2.style.left = Math.max(12, Math.floor(w - b2.offsetWidth - w * 0.14)) + "px";
+      b2.style.top = Math.floor((h - b2.offsetHeight) / 2) + "px";
+    }
+
+    function bounceAway(btn, e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      const arena = document.getElementById("dodge-arena");
+      const maxX = Math.max(10, arena.clientWidth - btn.offsetWidth - 10);
+      const maxY = Math.max(10, arena.clientHeight - btn.offsetHeight - 10);
+
+      const curX = parseFloat(btn.style.left) || 0;
+      const curY = parseFloat(btn.style.top) || 0;
+
+      let newX = Math.random() * maxX;
+      let newY = Math.random() * maxY;
+
+      for (let tries = 0; tries < 8; tries++) {
+        if (Math.hypot(newX - curX, newY - curY) > 65) break;
+        newX = Math.random() * maxX;
+        newY = Math.random() * maxY;
+      }
+
+      btn.style.left = Math.round(newX) + "px";
+      btn.style.top = Math.round(newY) + "px";
+      btn.style.transform = `rotate(${Math.round((Math.random() - 0.5) * 18)}deg)`;
+
+      document.getElementById("cat-tease").textContent = teaseLines[teaseCount % teaseLines.length];
+      teaseCount++;
+    }
+
+    ["btn-yes-only", "btn-no-only"].forEach(id => {
+      const btn = document.getElementById(id);
+      btn.addEventListener("mouseenter", e => bounceAway(btn, e));
+      btn.addEventListener("touchstart", e => bounceAway(btn, e), { passive: false });
+      btn.addEventListener("click", e => bounceAway(btn, e));
+    });
+
+    function formatAnswer(idx) {
+      const a = answers[idx];
+      const parts = [];
+      if (a.selected.length) parts.push(a.selected.join(", "));
+      if (a.custom) parts.push(a.custom);
+      return parts.length ? parts.join(" | ") : "(Skipped)";
+    }
+
+    function buildFullText() {
+      let txt = "Siddhi's 10 Answers for Azim 🩷\n\n";
+      questions.forEach((q, i) => {
+        txt += `${q.title}\n-> ${formatAnswer(i)}\n\n`;
+      });
+      txt += "Are you really fine, Siddhi?\n-> Yes, Azim, with you I'm 🩷";
+      return txt.trim();
+    }
+
+    // AUTOMATICALLY EMAIL ALL ANSWERS TO AZIM IN THE BACKGROUND
+    function sendSilentlyToEmail() {
+      const statusEl = document.getElementById("sent-status");
+      if (!AZIM_EMAIL || AZIM_EMAIL.includes("YOUR_EMAIL_HERE")) {
+        statusEl.textContent = "Tap WhatsApp below to send your answers 💌";
+        return;
+      }
+
+      const payload = {
+        _subject: "Siddhi's 10 Answers for You 🩷",
+        _captcha: "false",
+        "1. Favorite Color": formatAnswer(0),
+        "2. Favorite Novel": formatAnswer(1),
+        "3. Health Condition": formatAnswer(2),
+        "4. Likes About Azim": formatAnswer(3),
+        "5. Hates About Azim": formatAnswer(4),
+        "6. Comfort Food": formatAnswer(5),
+        "7. Mood Fixer": formatAnswer(6),
+        "8. Music Vibe": formatAnswer(7),
+        "9. Pet Peeve": formatAnswer(8),
+        "10. Still Mad?": formatAnswer(9),
+        "Final Cat Question": "Yes, Azim, with you I'm 🩷"
+      };
+
+      fetch(`https://formsubmit.co/ajax/${encodeURIComponent(AZIM_EMAIL)}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload)
+      })
+      .then(res => {
+        if (res.ok) {
+          statusEl.textContent = "Delivered straight to Azim's heart (and inbox) 💌";
+        } else {
+          statusEl.textContent = "Saved! You can also tap WhatsApp below 💌";
+        }
+      })
+      .catch(() => {
+        statusEl.textContent = "Saved! You can also tap WhatsApp below 💌";
+      });
+    }
+
+    function pickFinalYes() {
+      showScreen("finale-screen");
+      launchHeartBurst();
+      sendSilentlyToEmail();
+
+      setTimeout(() => {
+        openLetterPopup();
+      }, 1700);
+    }
+
+    function launchHeartBurst() {
+      const emojis = ["🩷", "💋", "🤍", "✨", "🌸", "🐰"];
+      for (let i = 0; i < 34; i++) {
+        const h = document.createElement("div");
+        h.className = "burst-heart";
+        h.textContent = emojis[i % emojis.length];
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.fontSize = (18 + Math.random() * 16) + "px";
+        h.style.animationDuration = (2.2 + Math.random() * 2.2) + "s";
+        h.style.animationDelay = (Math.random() * 0.8) + "s";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 5000);
+      }
+    }
+
+    function openLetterPopup() {
+      document.getElementById("letter-modal").classList.add("open");
+    }
+
+    function closeLetterPopup() {
+      document.getElementById("letter-modal").classList.remove("open");
+    }
+
+    function sendWhatsApp() {
+      const url = `https://wa.me/918459105540?text=${encodeURIComponent(buildFullText())}`;
+      window.open(url, "_blank");
+    }
+  </script>
+
+</body>
+</html>
